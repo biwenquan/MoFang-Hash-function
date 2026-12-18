@@ -200,7 +200,7 @@ static void MoFang_BC_1_DM(uint64_t state[3][3], uint64_t key[2][3][3]){
 /// @param[in] output_len_bits The length of digest in BITS
 /// @param[out] output The base address of digest
 int hash_MDP(int output_len_bits, const unsigned char *input, uint64_t input_len_bits, unsigned char *output){ 
-	if (output_len_bits != 512){
+	if (output_len_bits != 512 || input_len_bits > UINT64_MAX - 1152){
         return -1;
     }
     uint64_t padded_input_len_bits = ((input_len_bits + 1152) / 1152) * 1152;
