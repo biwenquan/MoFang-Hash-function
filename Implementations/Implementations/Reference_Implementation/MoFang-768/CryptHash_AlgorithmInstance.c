@@ -236,7 +236,7 @@ void MoFang_BC_2_DBL(uint64_t in_g[3][3], uint64_t in_h[3][3], uint64_t in_m[2][
 /// @param[in] output_len_bits The length of digest in BITS
 /// @param[out] output The base address of digest
 int hash_MDPH(int output_len_bits, const unsigned char *input, uint64_t input_len_bits, unsigned char *output){ 
-	if (output_len_bits != 768){
+	if (output_len_bits != 768 || input_len_bits > UINT64_MAX - 1152){
         return -1;
     }
     uint64_t padded_input_len_bits = ((input_len_bits + 1152) / 1152) * 1152;
