@@ -249,11 +249,10 @@ int hash_MDP(int output_len_bits, const unsigned char *input, uint64_t input_len
     // store state back to output  
     int output_blocks = (output_len_bits + 255) / 256;
     int output_len_bytes = (output_len_bits + 7) / 8;
-
+	memset(K, 0, sizeof(K));
     for (int i = 0; i < output_blocks; i++) {
         if (i != 0) {
             state[2][2] ^= 1;
-			memset(K, 0, sizeof(K));
             MoFang_BC_1_DM(state, K);
         }
         for (int j = 0; j < 32 && i * 32 + j < output_len_bytes; j++) {
